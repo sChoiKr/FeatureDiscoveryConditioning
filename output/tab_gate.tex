@@ -1,0 +1,18 @@
+\begin{tabular}{lccc}
+\toprule
+ & TopK & threshold & true active blocks \\
+ & (Vanilla BSF) & (Group Lasso BSF) & (both) \\
+\midrule
+validation loss after training & 4.29 & 5.12 & 1.92 \\
+mean number of active blocks & 5.00 & 5.02 & 5.00 \\
+$P$ block fires on $L$-alone points & 70\% & 62\% & 0\% \\
+$L$ block fires on $L$-alone points & 0\% & 0\% & 100\% \\
+$L$ block fires on $P$-alone points & 0\% & 0\% & 0\% \\
+$R^2$ of $L$ where $L$ is alone & 0.00 & 0.00 & 0.96 \\
+$R^2$ of $L$ where $P$ and $L$ are together & -0.02 & 0.00 & -0.17 \\
+support changes when the noise is drawn again & 24\% & 25\% & 0\% \\
+correction term of Theorem 2 & 0.006 & 0.003 & 0.000 \\
+$\pi_P$, $\pi_L$ on the featurizer's own support & 0.164, 0.000 & 0.160, 0.000 & 0.075, 0.078 \\
+runs in which $P$ and $L$ share a match & 3/3 & 3/3 & 0/3 \\
+\bottomrule
+\end{tabular}

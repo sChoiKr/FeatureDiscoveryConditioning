@@ -1,0 +1,55 @@
+Theorem 2 split on validation data from the training distribution (means of three seeds)
+  q=0.0 k= 1 A: loss  1.961 FE  1.904 NT 0.057 corr +0.0004 (max |.| 0.0014) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.000/0.000  R2L 0.96/0.97  bound 0.0000  merged 0/3
+  q=0.0 k= 1 B: loss  1.949 FE  1.892 NT 0.057 corr +0.0004 (max |.| 0.0013) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.015/0.040  R2L 0.97/0.95  bound 0.0000  merged 0/3
+  q=0.0 k= 1 C: loss  4.389 FE  4.327 NT 0.056 corr +0.0058 (max |.| 0.0068) support changes 24.4% pi_own [0.1042, 0.0564]  cons 0.076/0.012  R2L 0.93/0.93  bound 0.0000  merged 0/3
+  q=0.0 k= 2 A: loss  2.006 FE  1.948 NT 0.058 corr +0.0005 (max |.| 0.0013) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.000/0.000  R2L 0.92/0.93  bound 0.0001  merged 0/3
+  q=0.0 k= 2 B: loss  1.936 FE  1.879 NT 0.057 corr +0.0003 (max |.| 0.0011) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.014/0.964  R2L 0.96/0.42  bound 0.0001  merged 0/3
+  q=0.0 k= 2 C: loss  4.401 FE  4.339 NT 0.056 corr +0.0057 (max |.| 0.0068) support changes 24.3% pi_own [0.1048, 0.0449]  cons 0.158/0.118  R2L 0.87/0.80  bound 0.0001  merged 0/3
+  q=0.0 k= 3 A: loss  2.109 FE  2.049 NT 0.059 corr +0.0005 (max |.| 0.0015) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.000/0.000  R2L 0.83/0.86  bound 0.0003  merged 0/3
+  q=0.0 k= 3 B: loss  1.928 FE  1.870 NT 0.057 corr +0.0002 (max |.| 0.0010) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.014/1.364  R2L 0.96/0.14  bound 0.0003  merged 0/3
+  q=0.0 k= 3 C: loss  4.420 FE  4.359 NT 0.056 corr +0.0058 (max |.| 0.0071) support changes 24.2% pi_own [0.1566, 0.0]  cons 0.731/0.659  R2L 0.02/0.02  bound 0.0003  merged 3/3
+  q=0.0 k= 5 A: loss  2.461 FE  2.398 NT 0.062 corr +0.0008 (max |.| 0.0024) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.000/0.000  R2L 0.55/0.62  bound 0.0009  merged 0/3
+  q=0.0 k= 5 B: loss  1.922 FE  1.864 NT 0.057 corr +0.0002 (max |.| 0.0010) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.013/1.615  R2L 0.96/-0.05  bound 0.0009  merged 0/3
+  q=0.0 k= 5 C: loss  4.339 FE  4.277 NT 0.056 corr +0.0061 (max |.| 0.0074) support changes 24.3% pi_own [0.1619, 0.0]  cons 0.872/0.758  R2L -0.00/-0.01  bound 0.0009  merged 3/3
+  q=0.0 k=10 A: loss  4.141 FE  4.063 NT 0.077 corr +0.0016 (max |.| 0.0069) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.000/0.000  R2L -0.76/-0.51  bound 0.0037  merged 0/3
+  q=0.0 k=10 B: loss  1.918 FE  1.860 NT 0.058 corr +0.0002 (max |.| 0.0010) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.013/1.734  R2L 0.96/-0.14  bound 0.0037  merged 0/3
+  q=0.0 k=10 C: loss  4.303 FE  4.241 NT 0.056 corr +0.0062 (max |.| 0.0074) support changes 24.3% pi_own [0.1638, 0.0]  cons 0.898/0.783  R2L -0.00/-0.02  bound 0.0037  merged 3/3
+  q=0.0 k=20 A: loss 10.866 FE 10.729 NT 0.134 corr +0.0042 (max |.| 0.0259) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.000/0.000  R2L -6.01/-5.02  bound 0.0146  merged 0/3
+  q=0.0 k=20 B: loss  1.917 FE  1.859 NT 0.058 corr +0.0002 (max |.| 0.0010) support changes 0.0% pi_own [0.0754, 0.0779]  cons 0.013/1.766  R2L 0.96/-0.17  bound 0.0146  merged 0/3
+  q=0.0 k=20 C: loss  4.294 FE  4.232 NT 0.056 corr +0.0062 (max |.| 0.0073) support changes 24.4% pi_own [0.1643, 0.0]  cons 0.900/0.786  R2L -0.00/-0.02  bound 0.0146  merged 3/3
+  q=paper k= 1 A: loss  1.938 FE  1.881 NT 0.057 corr -0.0008 (max |.| 0.0013) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.000/0.000  R2L 0.97/0.97  bound 0.0000  merged 0/3
+  q=paper k= 1 B: loss  1.928 FE  1.871 NT 0.057 corr -0.0008 (max |.| 0.0012) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.015/0.006  R2L 0.97/0.97  bound 0.0000  merged 0/3
+  q=paper k= 1 C: loss  4.360 FE  4.299 NT 0.056 corr +0.0048 (max |.| 0.0055) support changes 24.0% pi_own [0.1007, 0.0537]  cons 0.075/0.007  R2L 0.93/0.93  bound 0.0000  merged 0/3
+  q=paper k= 2 A: loss  1.979 FE  1.922 NT 0.058 corr -0.0005 (max |.| 0.0012) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.000/0.000  R2L 0.92/0.92  bound 0.0001  merged 0/3
+  q=paper k= 2 B: loss  1.930 FE  1.874 NT 0.057 corr -0.0007 (max |.| 0.0012) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.024/0.312  R2L 0.96/0.78  bound 0.0001  merged 0/3
+  q=paper k= 2 C: loss  4.362 FE  4.301 NT 0.056 corr +0.0051 (max |.| 0.0056) support changes 24.5% pi_own [0.0992, 0.0418]  cons 0.161/0.116  R2L 0.87/0.80  bound 0.0001  merged 0/3
+  q=paper k= 3 A: loss  2.078 FE  2.020 NT 0.059 corr -0.0000 (max |.| 0.0012) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.000/0.000  R2L 0.84/0.84  bound 0.0003  merged 0/3
+  q=paper k= 3 B: loss  1.934 FE  1.878 NT 0.057 corr -0.0007 (max |.| 0.0011) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.034/0.662  R2L 0.95/0.54  bound 0.0003  merged 0/3
+  q=paper k= 3 C: loss  4.388 FE  4.327 NT 0.056 corr +0.0049 (max |.| 0.0058) support changes 24.3% pi_own [0.1502, 0.0]  cons 0.723/0.657  R2L 0.03/0.02  bound 0.0003  merged 3/3
+  q=paper k= 5 A: loss  2.419 FE  2.356 NT 0.062 corr +0.0014 (max |.| 0.0037) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.000/0.000  R2L 0.56/0.56  bound 0.0009  merged 0/3
+  q=paper k= 5 B: loss  1.939 FE  1.882 NT 0.058 corr -0.0007 (max |.| 0.0011) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.045/1.053  R2L 0.95/0.27  bound 0.0009  merged 0/3
+  q=paper k= 5 C: loss  4.310 FE  4.249 NT 0.056 corr +0.0051 (max |.| 0.0057) support changes 24.1% pi_own [0.1567, 0.0]  cons 0.877/0.759  R2L 0.00/-0.01  bound 0.0009  merged 3/3
+  q=paper k=10 A: loss  4.040 FE  3.958 NT 0.075 corr +0.0080 (max |.| 0.0153) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.000/0.000  R2L -0.73/-0.74  bound 0.0035  merged 0/3
+  q=paper k=10 B: loss  1.942 FE  1.885 NT 0.057 corr -0.0006 (max |.| 0.0010) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.052/1.317  R2L 0.95/0.08  bound 0.0035  merged 0/3
+  q=paper k=10 C: loss  4.273 FE  4.212 NT 0.056 corr +0.0052 (max |.| 0.0056) support changes 24.1% pi_own [0.1583, 0.0]  cons 0.904/0.785  R2L 0.00/-0.01  bound 0.0035  merged 3/3
+  q=paper k=20 A: loss 10.529 FE 10.367 NT 0.128 corr +0.0345 (max |.| 0.0597) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.000/0.000  R2L -5.88/-5.91  bound 0.0140  merged 0/3
+  q=paper k=20 B: loss  1.943 FE  1.887 NT 0.057 corr -0.0006 (max |.| 0.0010) support changes 0.0% pi_own [0.0711, 0.0718]  cons 0.054/1.398  R2L 0.95/0.01  bound 0.0140  merged 0/3
+  q=paper k=20 C: loss  4.264 FE  4.203 NT 0.056 corr +0.0052 (max |.| 0.0056) support changes 24.2% pi_own [0.1588, 0.0]  cons 0.911/0.787  R2L 0.00/-0.01  bound 0.0140  merged 3/3
+loss(A) - loss(B) split as in Theorem 2, q = 0.0
+  kappa  1:   0.012 = FE   0.012 + NT  0.000 + corr +0.0000   /kappa^2 0.0119
+  kappa  2:   0.070 = FE   0.069 + NT  0.001 + corr +0.0002   /kappa^2 0.0174
+  kappa  3:   0.181 = FE   0.179 + NT  0.002 + corr +0.0003   /kappa^2 0.0201
+  kappa  5:   0.540 = FE   0.535 + NT  0.005 + corr +0.0005   /kappa^2 0.0216
+  kappa 10:   2.223 = FE   2.203 + NT  0.019 + corr +0.0013   /kappa^2 0.0222
+  kappa 20:   8.949 = FE   8.870 + NT  0.076 + corr +0.0040   /kappa^2 0.0224
+loss(A) - loss(B) split as in Theorem 2, q = None
+  kappa  1:   0.010 = FE   0.010 + NT  0.000 + corr -0.0000   /kappa^2 0.0100
+  kappa  2:   0.049 = FE   0.048 + NT  0.000 + corr +0.0002   /kappa^2 0.0123
+  kappa  3:   0.144 = FE   0.142 + NT  0.001 + corr +0.0006   /kappa^2 0.0160
+  kappa  5:   0.480 = FE   0.474 + NT  0.004 + corr +0.0021   /kappa^2 0.0192
+  kappa 10:   2.098 = FE   2.072 + NT  0.018 + corr +0.0087   /kappa^2 0.0210
+  kappa 20:   8.585 = FE   8.480 + NT  0.070 + corr +0.0352   /kappa^2 0.0215
+gate comparison, kappa = 20, q = 0
+  TopK (Vanilla BSF)           n=3 loss 4.29 L0 5.00 support changes 24.4% corr +0.0062 fire P|L 0.70 L|L 0.00 R2 L -0.00/-0.02 shared 3/3
+  threshold (Group Lasso BSF)  n=3 loss 5.12 L0 5.02 support changes 24.6% corr +0.0025 fire P|L 0.62 L|L 0.00 R2 L -0.00/-0.00 shared 3/3
+  true active blocks           n=3 loss 1.92 L0 5.00 support changes 0.0% corr +0.0002 fire P|L 0.00 L|L 1.00 R2 L 0.96/-0.17 shared 0/3

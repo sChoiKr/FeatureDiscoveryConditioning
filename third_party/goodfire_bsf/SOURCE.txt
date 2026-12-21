@@ -1,0 +1,1 @@
+Copied unmodified from https://github.com/goodfire-ai/block-sparse-featurizer , commit 219f121ea82d2b19200d1dac918396e6058d7eb9 (MIT licence, see LICENSE). Only the model and training files.

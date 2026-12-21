@@ -1,0 +1,79 @@
+% Appendix subsection: the example after Theorem 2, with the real background instead of isotropic noise.
+% Figure and table are written by Experiments/code/make_alternatives.py (data: run_alternatives.py, alternatives.py).
+
+\subsection{Better-conditioned arrangements with the background of Experiment~1}
+\label{app:alternatives}
+
+The example after Theorem~\ref{thm:implicit_penalty} replaces the background by isotropic noise of variance $0.01$. In
+the theorem itself, however, the background is part of the signal $p$, so its effect enters the fitting error, not the
+noise term. We therefore repeat the comparison of the example in the setting of Experiment~1, with the $64$ background
+lines and planes and the noise of standard deviation $0.01$.
+
+\paragraph{Setup.} All featurizers are linear, $A_j=U_j^TW_j$, with fixed decoder rows $U_j$ and no bias. The
+background blocks are the true ones in every featurizer, with free encoders. The featurizers differ in the arrangement
+that represents the configuration:
+\begin{itemize}
+\item \emph{true, consistent}: the recovered arrangement is $(P,L)$, and the encoder is consistent on $V=P+L$;
+\item \emph{tilted, consistent}: the recovered arrangement is $(P,L_\varphi)$, where $L_\varphi\subset P+L$ is a line at
+angle $\varphi>\theta$ to $P$. We use $\kappa_C=\kappa^t$ for $t\in\{0.8,0.6,0.4,0.2,0\}$ and report the best $t$. The
+encoder is consistent on $V$, and the block of $L_\varphi$ fires where $L$ is active;
+\item \emph{merged}: the block of $P$ fires where $P$ or $L$ is active, and the block of $L$ never fires. The encoder is
+free, since consistency is not defined for a single block;
+\item \emph{true, free encoder}: the recovered arrangement is $(P,L)$ without a constraint on the encoder. This is a
+reference that the theorem does not cover.
+\end{itemize}
+The support of each featurizer is a fixed function of the true active set. So it depends on the data only through the
+signal $p$, as the theorem assumes. Every encoder is the exact minimiser of the loss on the $200{,}000$ training points,
+under the consistency constraint where it applies. We use $\kappa\in\{1,2,3,5,10,20\}$ and training data with $q=0$ (as
+in the example, never both active) and the paper's data, three seeds each. We report the split of
+Theorem~\ref{thm:implicit_penalty} on held-out data from the training distribution. The correction term
+$2\,\mathbb E\langle(I-A_S)p,(I-A_S)\sigma\xi\rangle$ vanishes in expectation here; measured, it is at most $0.06$ in
+absolute value, and below $0.03$ except for the consistent true arrangement at $\kappa=20$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_alt.pdf}
+\caption{The example after Theorem~\ref{thm:implicit_penalty}, with the background of Experiment~1; $q=0$, means of
+three seeds. Left: loss. Middle: fitting error and noise term of the theorem. Right: at $\kappa=20$, the loss of the
+consistent featurizers against the condition number $\kappa_C$ of their recovered arrangement, together with the merged
+featurizer and the free encoder on the true arrangement (dashed). The figure for the paper's data looks the same; see
+Table~\ref{tab:alt}.}
+\label{fig:alt}
+\end{figure}
+
+\paragraph{The ordering of the example holds with the real background.} The consistent featurizer on the true
+arrangement has the smallest loss only at $\kappa=1$ (Figure~\ref{fig:alt}, Table~\ref{tab:alt}). At $\kappa=2$, a tilted
+arrangement is best in all three runs, with $\kappa_C\approx1.7$. At $\kappa=3$, a tilted arrangement is best in two of
+the three runs and the merged one in the third, with losses within $0.05$ of each other. From $\kappa=5$ on, the merged
+featurizer is best in every run. At $\kappa=20$ its loss is $1.94$, against $2.48$ for the best tilted arrangement and
+$10.87$ for the true one. The same holds with the paper's data. This is the pattern of the example (tilting for
+$\kappa\le3$, merging for $\kappa\ge5$).
+
+\paragraph{The difference lies in the fitting error.} With the real background, the noise term of all featurizers
+except the consistent true one stays at $0.057$--$0.059$, and that of the consistent true one rises only to $0.134$ at
+$\kappa=20$. Its fitting error rises from $1.90$ to $10.73$. Of the difference of $8.93$ between the true and the merged
+featurizer at $\kappa=20$, the noise term accounts for $0.08$, and the lower bound of the theorem is $0.015$. The
+mechanism is the same as in the example: to separate $L$ from $P$, a consistent encoder needs a dual vector of norm about
+$1/\sin\theta$, which amplifies whatever lies in its direction. In the example this is the isotropic noise. Here it is
+mostly the background, which the theorem counts as signal. The example's choice of a large noise variance thus stands for
+the right effect, but the term of the theorem that grows with $\kappa_C^2$ captures only a small part of it.
+
+\paragraph{The free encoder.} Without the consistency constraint, the true arrangement has a loss of $1.92$--$1.95$ at
+every $\kappa$. With $q=0$ this is below the merged featurizer at every $\kappa$, by $0.02$ at $\kappa=20$. With the
+paper's data the merged featurizer is lower by $0.02$--$0.03$ at $\kappa=10$ and $20$, in every run. So among the
+featurizers the theorem covers, merging wins as the example predicts; an unconstrained encoder on the true arrangement
+is about as good. The contribution $R^2$ of $L$ shows the price of each choice at $\kappa=20$: $0.96$ for the free encoder,
+$0.92$ for the merged featurizer (the block of $P$ represents most of $L$, which lies within $4^\circ$ of $P$), $0.06$
+for the best tilted arrangement and $-6.1$ for the consistent true one.
+
+\paragraph{Scope.} The supports are prescribed, so this experiment compares solutions but does not show that training
+finds them. It concerns one configuration and one background density.
+
+\begin{table}[htbp]
+\centering
+\caption{The example after Theorem~\ref{thm:implicit_penalty} with the background of Experiment~1: fitting error, noise
+term and loss on held-out data from the training distribution, means of three seeds. ``Best tilted'' is the tilted
+arrangement of smallest loss, with its condition number $\kappa_C$.}
+\label{tab:alt}
+\resizebox{\linewidth}{!}{\input{tab_alt.tex}}
+\end{table}

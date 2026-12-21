@@ -1,0 +1,1 @@
+Copied unmodified from https://github.com/arshandalili/sasa (main branch, downloaded 2026-12-08): sasa/model.py and LICENSE.

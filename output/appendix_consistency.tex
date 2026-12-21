@@ -1,0 +1,141 @@
+% Appendix subsection: consistency versus reconstruction, and TopK versus threshold selection, in the terms of the
+% revised Theorem 2 (Appendix A.3).  Figures and tables are written by Experiments/code/make_consistency.py
+% (data: run_consistency.py, consistency.py).  Needs booktabs and graphicx.
+
+\subsection{Consistency and selection with the decoder at the truth}
+\label{app:consistency}
+
+Theorem~\ref{thm:implicit_penalty} concerns linear featurizers that are \emph{consistent} on their recovered arrangement,
+$A_k|_V=\Pi_k$, and whose support depends on the data only through the signal. The trained featurizers satisfy neither
+condition. Here we fix the dictionary at the truth and ask two questions. Does minimising the loss lead the encoder to
+give up consistency? And is the merging of Section~\ref{sec:before-after} specific to the TopK gate?
+
+\paragraph{Setup.} We use the plane and the line of Experiment~1 and freeze the decoder at the truth. There is one block
+per true feature (the $2$ blocks of the configuration and the $64$ background blocks), so every block is a linear map
+$A_j=U_j^TW_j$. Here $U_j$ is the orthonormal basis of the true block, and $W_j$ is a linear encoder without bias. No
+input noise is added during training. We compare three models.
+\begin{itemize}
+\item[A] The true active blocks are given, and the encoder is constrained to be consistent:
+$W_P=D_P+Z_PN$ and $W_L=D_L+Z_LN$. Here $D$ is the dual basis of $[U_P;U_L]$ and $N$ is the orthogonal projection onto
+$V^\perp$, $V=P+L$, so that $A_jU_i=\delta_{ij}U_i$ for $i,j\in\{P,L\}$. The background encoders are free.
+\item[B] The true active blocks are given, and the encoder is free.
+\item[C] The TopK gate of the Vanilla BSF selects the five blocks of largest code norm, and the encoder is free.
+\end{itemize}
+With the true active blocks given, the loss is a convex quadratic in the encoder, and we report the exact minimiser on the
+$200{,}000$ training points for A and B. Model~C is trained with Adam for $60$ epochs from $W_j=U_j$, with the learning
+rate of the main experiments. We vary $\kappa\in\{1,2,3,5,10,20\}$ and use training data with $q=0$ (the configuration's
+features are never active together, Section~\ref{sec:before-after}) and the paper's data; three seeds each.
+
+On held-out data from the training distribution, we split the loss as in Theorem~\ref{thm:implicit_penalty},
+\[
+\mathcal L=\mathrm{FE}+\mathrm{NT}+\text{correction},\qquad \mathrm{FE}=\mathbb E\Vert(I-A_S)p\Vert^2,\quad
+\mathrm{NT}=\sigma^2\,\mathbb E\Vert I-A_S\Vert_F^2,
+\]
+where $p$ is the whole signal, background included, $A_S$ is taken at the support the featurizer uses, and the correction
+$2\,\mathbb E\langle(I-A_S)p,(I-A_S)\sigma\xi\rangle$ is measured from the sampled noise. We measure consistency by
+\[
+\mathcal E_{\mathrm{cons}}=\sum_{i,j\in\{P,L\}}\Vert A_jU_i-\delta_{ij}U_i\Vert_F^2,
+\]
+split into the terms with $i=j$ and with $i\neq j$. With the decoder frozen, every recovered block lies in its true block,
+and in the runs we checked all $A_j$ have full rank, so the recovered arrangement is the true one. The second part of
+$\mathcal E_{\mathrm{cons}}$ matters only on points where $P$ and $L$ are active together; with $q=0$, the training loss
+of B does not see it.
+
+\paragraph{Which assumptions of the theorem hold.} Model~A satisfies all of them: it is linear and consistent, its support
+is the true one and so depends only on $p$, $\pi_P$ and $\pi_L$ lie between $0.07$ and $0.08$, and $\gamma$ between
+$0.74$ and $0.79$. The lower bound applies to
+A only. Model~B satisfies them except consistency, so the split holds but the bound does not. For model~C the theorem does
+not apply. Besides being inconsistent, its support depends on the noise: drawing the noise again changes the selected
+support on $24\%$ of the points, although the noise has standard deviation $0.03$. The correction term nevertheless stays
+below $0.008$. From $\kappa=3$ on, the block of $L$ never fires on C's own support ($\pi_L=0$), so its recovered arrangement of
+the configuration is a single block.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_cons_exp1.pdf}
+\caption{Decoder frozen at the truth, plane and line, training data with $q=0$, means of three seeds. From left:
+validation loss; fitting error and noise term of Theorem~\ref{thm:implicit_penalty}, with its lower bound for model A;
+consistency error of the free encoders (A has none by construction); $R^2$ of $L$ from its own block on test points where
+only $L$ is active. The figure for the paper's training data looks similar; see Table~\ref{tab:cons}.}
+\label{fig:cons}
+\end{figure}
+
+\paragraph{Consistency is expensive, and the cost lies in the fitting error.} The consistent model pays a loss that grows
+like $\kappa^2$ (Figure~\ref{fig:cons}). With $q=0$, the gap to the free encoder is $\mathcal L_A-\mathcal L_B=0.01,\,0.07,\,
+0.18,\,0.54,\,2.22,\,8.95$ for $\kappa=1,2,3,5,10,20$, about $0.022\,\kappa^2$ from $\kappa=5$ on; with the paper's data it
+is $8.59$ at $\kappa=20$. For two blocks, $\kappa^2=1/(1-\cos\theta)$ and $1/\sin^2\theta$ grow alike as $\theta\to0$,
+so this scaling does not single out the theorem. Almost the whole gap is fitting error: at $\kappa=20$ it is $8.87$ in FE and
+$0.08$ in NT, against a lower bound of $0.015$ for A's noise term. To separate $L$ from $P$, a consistent encoder needs a
+dual vector of norm about $1/\sin\theta$; it amplifies the noise, as the theorem describes, but much more the background,
+which the theorem counts as signal. Accordingly, A's $R^2$ for $L$ where $L$ is alone falls from $0.96$ at $\kappa=1$ to
+$0.55$ at $\kappa=5$ and to $-6.0$ at $\kappa=20$.
+
+\paragraph{With the true active blocks, the free encoder gives up the cross terms of consistency.} Model~B keeps the
+diagonal terms small ($\mathcal E_{\mathrm{cons}}^{i=j}\le0.05$) and gives up the others:
+$\mathcal E_{\mathrm{cons}}^{i\neq j}$ rises from $0.04$ at $\kappa=1$ to $1.77$ at $\kappa=20$ with $q=0$, and from
+$0.006$ to $1.40$ with the paper's data. With $q=0$ these terms are not seen in training, so their values reflect
+the background statistics rather than a trade-off. With the paper's data they are tested on the $0.5\%$ of points where
+$P$ and $L$ occur together, and B's fitting error on those points is the price of a far smaller loss elsewhere. Where only
+$L$ is active, B recovers it at every $\kappa$ ($R^2\ge0.94$); where $P$ and $L$ occur together, $R^2$ of $L$ falls to
+$0.01$ at $\kappa=20$ with the paper's data. B never merges $P$ and $L$ ($0$ of $36$ runs).
+
+\paragraph{Merging needs the learned selection.} Model~C has a validation loss of $4.26$--$4.42$ at every $\kappa$ and merges
+$P$ and $L$ in all runs from $\kappa=3$ on ($24$ of $24$). Given the true active blocks, the same encoder reaches
+$1.92$--$1.95$ without merging. C's loss is higher already at $\kappa=1$, where it does not merge: there TopK chooses the
+exact true support on only about $20\%$ of the points and selects a wrong background block on about $80\%$. Selection is
+thus poor throughout this setting, at every $\kappa$. What changes with $\kappa$ is that one kind of error becomes
+permanent: from $\kappa=3$ on, the points of $L$ go to the block of $P$, and the block of $L$ stops firing. Among
+featurizers that must select their own blocks, merging is the better solution: the encoder of B, used with the TopK gate,
+has a validation loss of $6.35$--$6.49$ with $q=0$ and $5.86$--$5.93$ with the paper's data, against $4.29$ and $4.26$
+for the merged model~C.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_cons_gate.pdf}
+\caption{Gate comparison at $\kappa=20$, $q=0$, decoder frozen at the truth, free encoder, means of three seeds. The
+threshold gate is the one of the Group Lasso BSF (a learned threshold per block, mean $L_0$ held at $5$ by dual ascent).
+With the true active blocks as gate, the Vanilla and Group Lasso BSFs are the same model: the sparsity penalty is constant
+and the encoders coincide.}
+\label{fig:cons-gate}
+\end{figure}
+
+\paragraph{The failure is not specific to TopK.} We replace the TopK gate by the threshold gate of the Group Lasso BSF and
+keep everything else (Figure~\ref{fig:cons-gate}, Table~\ref{tab:gate}). Its mean number of active blocks settles at
+$5.02$. Like TopK, it merges $P$ and $L$ in all three runs. The block of $L$ fires on no point where $L$ is alone, while the
+block of $P$ fires on $62\%$ of them ($70\%$ under TopK), and $L$ is not recovered ($R^2=0.00$). Its support depends on
+the noise as much as TopK's ($25\%$ of the points). Given the true active blocks, the same encoder recovers $L$ ($R^2=0.96$
+where $L$ is alone). Both gates select a block by the norm of its own code, one by ranking and one by a threshold, and both
+fail in the same way. With three runs per gate, this shows that the failure is not tied to the TopK operation; it does not
+establish that every norm-based gate fails, or that a different kind of gate would succeed.
+
+\paragraph{Summary.} With the dictionary fixed at the truth, consistency costs about $0.02\,\kappa^2$ in loss, almost all
+of it in the fitting error, because a consistent encoder amplifies the background. Unconstrained encoders avoid this cost
+without changing the dictionary and without merging. So Theorem~\ref{thm:implicit_penalty} does not constrain trained
+encoders, and in this setting merging arises from the learned selection, with TopK as with a threshold gate.
+Appendix~\ref{app:alternatives} turns to the route the theorem describes, a change of the recovered arrangement.
+
+\paragraph{Deviations from the main experiments.} The dictionary has one block per true feature ($66$ blocks), not $128$
+blocks of which $62$ are silenced. Encoders have no bias, no input noise is added, and the loss is summed over coordinates.
+A and B are exact minimisers; C and the threshold gate start from $W_j=U_j$, not from the ridge fit of
+Section~\ref{sec:before-after}, and the threshold gate uses the learning rate of the Vanilla BSF.
+
+\begin{table}[htbp]
+\centering
+\caption{Gate comparison (Figure~\ref{fig:cons-gate}): validation loss, mean number of active blocks, firing rates, the
+dependence of the support on the noise, the correction term and $\pi_k$ of Theorem~\ref{thm:implicit_penalty} on the
+featurizer's own support, $R^2$ of $L$, and the number of runs in which $P$ and $L$ share their matched candidate;
+$\kappa=20$, $q=0$, means of three seeds.}
+\label{tab:gate}
+\small
+\input{tab_gate.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Decoder frozen at the truth, plane and line: loss split as in Theorem~\ref{thm:implicit_penalty} with the
+correction term, consistency error, $R^2$ of $L$ from its own block where $L$ is alone and where $P$ and $L$ are active
+together (test data always the paper's), and the number of runs in which $P$ and $L$ share their matched candidate (not
+defined for A, whose matched candidates are background blocks). Means of three seeds.}
+\label{tab:cons}
+\resizebox{\linewidth}{!}{\input{tab_cons.tex}}
+\end{table}
