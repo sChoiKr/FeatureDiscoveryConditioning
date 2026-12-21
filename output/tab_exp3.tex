@@ -1,0 +1,54 @@
+\begin{table}[ht]
+\centering
+\caption{Experiment 3 (two planes), $n=64$: number of runs out of 6 that are correct, falsely merged and falsely split. In parentheses: median reported condition number of the runs with this error, to be compared with the true $\kappa$ on top. In grey: the smallest $R^2$ among the features (mean over the runs).}
+\label{tab:exp3}
+\medskip
+\small
+\begin{tabular}{ll|cccccc}
+\hline
+ & true $\kappa$ & 1 & 2 & 3 & 5 & 10 & 20 \\
+\hline
+Vanilla BSF & correct & 6 & 4 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely split & 0 & 2 (5.1/5.1) & 6 (1.3/1.3) & 6 (1.6/1.6) & 6 (2.2/2.2) & 6 (2.5/3.1) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{smallest $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.75} & \textcolor{figgray}{0.70} & \textcolor{figgray}{0.65} & \textcolor{figgray}{0.63} & \textcolor{figgray}{0.56} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.75} & \textcolor{figgray}{0.70} & \textcolor{figgray}{0.65} & \textcolor{figgray}{0.63} & \textcolor{figgray}{0.56} \\
+\hline
+SASA & correct & 4 & 5 & 1 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 0 & 0 & 1 (5.7/5.7) & 1 (5.6/5.6) \\
+ & falsely split & 2 (1.2/1.2) & 1 (1.6/1.6) & 5 (1.4/1.4) & 6 (2.5/2.5) & 6 (6.2/6.2) & 6 (5.9/5.9) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{smallest $R^2$} & \textcolor{figgray}{0.71} & \textcolor{figgray}{0.84} & \textcolor{figgray}{0.77} & \textcolor{figgray}{0.59} & \textcolor{figgray}{0.50} & \textcolor{figgray}{0.49} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.71} & \textcolor{figgray}{0.84} & \textcolor{figgray}{0.77} & \textcolor{figgray}{0.59} & \textcolor{figgray}{0.50} & \textcolor{figgray}{0.49} \\
+\hline
+TopK SAE & correct & 6 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 0 & 1 (1.0/1.0) & 1 (1.0/1.0) & 1 (1.0/1.0) \\
+ & falsely split & 0 & 6 (1.4/1.4) & 6 (1.2/1.2) & 5 (1.0/1.0) & 5 (1.0/1.0) & 5 (1.0/1.0) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{smallest $R^2$} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.40} & \textcolor{figgray}{0.42} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.46} & \textcolor{figgray}{0.46} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.91} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.90} & \textcolor{figgray}{0.90} \\
+\hline
+SAE with clustering & correct & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 1 (13.5/14.0) & 1 (1.8/1.8) & 2 (1.1/1.3) & 2 (1.2/1.5) & 2 (1.0/1.6) \\
+ & falsely split & 6 (1.2/2.5) & 6 (1.4/2.8) & 6 (1.2/1.6) & 5 (1.1/1.5) & 6 (1.1/1.7) & 6 (1.1/1.4) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{smallest $R^2$} & \textcolor{figgray}{0.49} & \textcolor{figgray}{0.39} & \textcolor{figgray}{0.41} & \textcolor{figgray}{0.52} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.49} & \textcolor{figgray}{0.39} & \textcolor{figgray}{0.41} & \textcolor{figgray}{0.52} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+\hline
+Grassmannian BSF & correct & 1 & 1 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 1 (1.2/1.2) & 1 (1.1/1.2) & 0 & 1 (1.1/1.1) \\
+ & falsely split & 5 (1.1/1.1) & 5 (1.5/1.5) & 6 (1.2/1.2) & 6 (1.1/1.2) & 6 (1.1/1.2) & 6 (1.1/1.1) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{smallest $R^2$} & \textcolor{figgray}{0.47} & \textcolor{figgray}{0.56} & \textcolor{figgray}{0.47} & \textcolor{figgray}{0.41} & \textcolor{figgray}{0.39} & \textcolor{figgray}{0.39} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.47} & \textcolor{figgray}{0.56} & \textcolor{figgray}{0.47} & \textcolor{figgray}{0.41} & \textcolor{figgray}{0.39} & \textcolor{figgray}{0.39} \\
+\hline
+Group Lasso BSF & correct & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 1 (1.2/1.2) & 4 (1.2/1.2) & 3 (1.2/1.2) & 4 (1.2/1.2) \\
+ & falsely split & 3 (1.2/1.2) & 6 (1.2/1.2) & 5 (1.2/1.2) & 5 (1.1/1.1) & 5 (1.2/1.2) & 5 (1.2/1.2) \\
+& other failure & 3 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{smallest $R^2$} & \textcolor{figgray}{0.36} & \textcolor{figgray}{0.38} & \textcolor{figgray}{0.38} & \textcolor{figgray}{0.46} & \textcolor{figgray}{0.40} & \textcolor{figgray}{0.40} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.36} & \textcolor{figgray}{0.38} & \textcolor{figgray}{0.38} & \textcolor{figgray}{0.46} & \textcolor{figgray}{0.40} & \textcolor{figgray}{0.40} \\
+\hline
+\end{tabular}
+\end{table}

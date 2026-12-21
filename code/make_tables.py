@@ -373,7 +373,7 @@ def table5():
                 + r" \\"
             )
             out.append(
-                r" & \textcolor{figgray}{single $R^2$} & " 
+                r" & \textcolor{figgray}{assigned $R^2$} & " 
                 + " & ".join(
                     smallest_r2(rs[k], "assigned_r2")
                     for k in KAPPAS

@@ -1,0 +1,70 @@
+\begin{table}[ht]
+\centering
+\caption{Experiment 5, TopK SAE with 128 to 1024 directions, $n=64$: number of runs out of 3, and in parentheses the median reported condition number of the runs with this error. In grey: smallest $R^2$ among the features.}
+\label{tab:exp5}
+\medskip
+\footnotesize
+\begin{tabular}{ll|cccccc}
+\hline
+directions & true $\kappa$ & 1 & 2 & 3 & 5 & 10 & 20 \\
+\hline
+\multicolumn{8}{l}{\emph{three lines}} \\
+128 & correct & 3 & 2 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 1 (1.0/1.0) & 1 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.1/1.1) & 3 (1.1/1.1) \\
+ & falsely split & 0 & 1 (1.0/1.0) & 3 (1.7/1.7) & 3 (1.0/1.0) & 3 (1.1/1.1) & 3 (1.1/1.1) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.69} & \textcolor{figgray}{0.57} & \textcolor{figgray}{0.59} & \textcolor{figgray}{0.60} & \textcolor{figgray}{0.60} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.69} & \textcolor{figgray}{0.57} & \textcolor{figgray}{0.59} & \textcolor{figgray}{0.60} & \textcolor{figgray}{0.60} \\
+\hline
+256 & correct & 3 & 2 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 3 (1.0/1.0) & 3 (1.1/1.1) & 3 (1.1/1.1) & 3 (1.0/1.0) \\
+ & falsely split & 0 & 1 (1.6/1.6) & 3 (1.0/1.0) & 3 (1.1/1.1) & 3 (1.1/1.1) & 3 (1.0/1.0) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.79} & \textcolor{figgray}{0.40} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.79} & \textcolor{figgray}{0.40} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+\hline
+512 & correct & 3 & 2 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 3 (1.1/1.1) & 3 (1.0/1.0) & 3 (1.1/1.1) & 3 (1.1/1.1) \\
+ & falsely split & 0 & 1 (1.6/1.6) & 3 (1.1/1.1) & 3 (1.0/1.0) & 3 (1.1/1.1) & 3 (1.1/1.1) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.79} & \textcolor{figgray}{0.47} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.46} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.79} & \textcolor{figgray}{0.47} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.46} \\
+\hline
+1024 & correct & 3 & 2 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 2 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) \\
+ & falsely split & 0 & 1 (1.6/1.6) & 3 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.79} & \textcolor{figgray}{0.50} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.79} & \textcolor{figgray}{0.50} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+\hline
+\multicolumn{8}{l}{\emph{two planes}} \\
+128 & correct & 3 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely split & 0 & 3 (1.4/1.4) & 3 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.41} & \textcolor{figgray}{0.42} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.86} & \textcolor{figgray}{0.87} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.89} \\
+\hline
+256 & correct & 3 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely split & 0 & 3 (1.5/1.5) & 3 (1.7/1.7) & 3 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.43} & \textcolor{figgray}{0.39} & \textcolor{figgray}{0.40} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.87} & \textcolor{figgray}{0.87} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.89} \\
+\hline
+512 & correct & 3 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 1 (10.9/10.9) & 0 & 0 & 0 \\
+ & falsely split & 0 & 3 (13.1/13.1) & 2 (1.4/1.4) & 3 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.43} & \textcolor{figgray}{0.39} & \textcolor{figgray}{0.40} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.87} & \textcolor{figgray}{0.87} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.89} \\
+\hline
+1024 & correct & 3 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely merged & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & falsely split & 0 & 3 (1.5/1.5) & 3 (1.1/1.1) & 3 (1.0/1.0) & 3 (1.0/1.0) & 3 (1.0/1.0) \\
+& other failure & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.43} & \textcolor{figgray}{0.39} & \textcolor{figgray}{0.43} & \textcolor{figgray}{0.44} & \textcolor{figgray}{0.45} & \textcolor{figgray}{0.45} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.87} & \textcolor{figgray}{0.87} & \textcolor{figgray}{0.88} & \textcolor{figgray}{0.89} & \textcolor{figgray}{0.89} \\
+\hline
+\end{tabular}
+\end{table}

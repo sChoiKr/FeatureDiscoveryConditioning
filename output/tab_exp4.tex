@@ -1,0 +1,49 @@
+\begin{table}[ht]
+\centering
+\caption{Experiment 4: number of groups out of 12 (4 groups, 3 runs) with each error, and in parentheses the median reported condition number of these groups. Third row: groups with a shared candidate that holds the common line and none of the members' own directions. In the easy version the same features are taken as ``groups'' but share nothing; it is the control. In grey: mean $R^2$ of these features.}
+\label{tab:exp4}
+\medskip
+\small
+\begin{tabular}{ll|cc}
+\hline
+ & & easy (control) & hard \\
+ & true $\kappa$ of a group & 1.4 & 100 \\
+\hline
+Vanilla BSF & falsely merged & 0 & 12 (1.2/1.3) \\
+ & falsely split & 4 (2.7/2.7) & 9 (1.2/1.2) \\
+ & block for the common line & -- & 2 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.67} & \textcolor{figgray}{0.50} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.76} & \textcolor{figgray}{0.61} \\
+\hline
+SASA & falsely merged & 0 & 12 (1.3/1.5) \\
+ & falsely split & 4 (4.4/4.4) & 9 (1.3/1.5) \\
+ & block for the common line & -- & 5 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.70} & \textcolor{figgray}{0.50} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.78} & \textcolor{figgray}{0.62} \\
+\hline
+TopK SAE & falsely merged & 0 & 7 (1.1/1.1) \\
+ & falsely split & 0 & 5 (1.1/1.1) \\
+ & block for the common line & -- & 12 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.50} & \textcolor{figgray}{0.48} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.80} & \textcolor{figgray}{0.74} \\
+\hline
+SAE with clustering & falsely merged & 0 & 8 (1.2/1.8) \\
+ & falsely split & 12 (1.3/2.0) & 12 (1.1/1.7) \\
+ & block for the common line & -- & 12 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.50} & \textcolor{figgray}{0.48} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.50} & \textcolor{figgray}{0.48} \\
+\hline
+Grassmannian BSF & falsely merged & 0 & 10 (1.2/1.2) \\
+ & falsely split & 8 (1.4/1.4) & 7 (1.2/1.2) \\
+ & block for the common line & -- & 4 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.43} & \textcolor{figgray}{0.42} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.55} & \textcolor{figgray}{0.54} \\
+\hline
+Group Lasso BSF & falsely merged & 0 & 6 (1.3/1.3) \\
+ & falsely split & 6 (1.5/1.5) & 9 (1.2/1.3) \\
+ & block for the common line & -- & 12 \\
+ & \textcolor{figgray}{single $R^2$} & \textcolor{figgray}{0.61} & \textcolor{figgray}{0.45} \\
+ & \textcolor{figgray}{assigned $R^2$} & \textcolor{figgray}{0.72} & \textcolor{figgray}{0.58} \\
+\hline
+\end{tabular}
+\end{table}
